@@ -1,5 +1,11 @@
+RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.parasnath\.com\.np$
 RewriteRule ^/?$ "https\:\/\/parasnath\.com\.np\/" [R=301,L]
+
+# Maintenance mode. Remove this block to restore normal routing.
+RewriteCond %{REQUEST_URI} !^/maintenance\.html$ [NC]
+RewriteRule ^ - [R=503,L]
+ErrorDocument 503 /maintenance.html
 
 <IfModule mod_deflate.c>
    AddOutputFilterByType DEFLATE application/javascript

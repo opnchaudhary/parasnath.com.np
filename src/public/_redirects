@@ -1,0 +1,3 @@
+# Maintenance mode. Remove these rules to restore normal routing.
+/maintenance.html /maintenance.html 200
+/* /maintenance.html 503!
